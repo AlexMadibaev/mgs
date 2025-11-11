@@ -91,13 +91,6 @@
         .mapbox iframe {
             border: 0;
         }
-        
-        .file-upload-label {
-            display: block;
-            margin-bottom: 10px;
-            font-weight: 500;
-            color: var(--text-light);
-        }
 
         /* Модальные окна для отзывов - iOS Style */
 .testimonials-modal {
@@ -351,6 +344,7 @@
             left: 0;
             width: 100%;
             height: 100vh;
+            height: 100dvh; /* Для мобильных устройств */
             background: linear-gradient(180deg, #1c1c1e 0%, #000000 100%);
             display: flex;
             justify-content: center;
@@ -358,6 +352,7 @@
             z-index: 10000;
             transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.6s;
             overflow: hidden;
+            -webkit-tap-highlight-color: transparent;
         }
 
         .preloader.hidden {
@@ -464,18 +459,10 @@
         }
 
         .preloader-logo {
-            width: 80px;
-            height: 80px;
-            border-radius: 20px;
-            object-fit: cover;
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 0.5px solid rgba(255, 255, 255, 0.2);
-            box-shadow: 
-                0 8px 32px rgba(0, 0, 0, 0.2),
-                0 0 0 0.5px rgba(255, 255, 255, 0.1) inset;
-            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 200px;
+            height: auto;
+            max-width: 80%;
+            object-fit: contain;
             animation: logo-appear 0.8s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
@@ -489,30 +476,62 @@
                 transform: scale(1) translateY(0);
             }
         }
-
-        .logo-container:hover .preloader-logo {
-            transform: scale(1.05);
+        
+        .loading-text-container {
+            margin-top: 50px;
+            min-height: 60px;
+            padding: 0 20px;
         }
-
-        .welcome-title {
-            font-size: 34px;
-            font-weight: 700;
+        
+        .loading-text {
+            font-size: 20px;
+            font-weight: 500;
             font-family: var(--ff-poppins);
-            color: #ffffff;
-            margin-bottom: 8px;
-            letter-spacing: -0.5px;
-            line-height: 1.2;
-            animation: ios-fade-in 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .welcome-subtitle {
-            font-size: 17px;
-            font-weight: 400;
-            font-family: var(--ff-poppins);
-            color: rgba(255, 255, 255, 0.6);
-            margin-bottom: 40px;
-            letter-spacing: -0.2px;
+            color: rgba(255, 255, 255, 0.9);
+            text-align: center;
+            letter-spacing: -0.3px;
             animation: ios-fade-in 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.2s both;
+            transition: opacity 0.3s ease;
+            line-height: 1.4;
+        }
+        
+        .loading-dots {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 30px;
+        }
+        
+        .loading-dots .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.6);
+            animation: loading-dot 1.4s ease-in-out infinite;
+        }
+        
+        .loading-dots .dot:nth-child(1) {
+            animation-delay: 0s;
+        }
+        
+        .loading-dots .dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        
+        .loading-dots .dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+        
+        @keyframes loading-dot {
+            0%, 60%, 100% {
+                transform: scale(1);
+                opacity: 0.4;
+            }
+            30% {
+                transform: scale(1.4);
+                opacity: 1;
+            }
         }
 
         @keyframes ios-fade-in {
@@ -626,36 +645,52 @@
         }
 
         @media (max-width: 580px) {
+            .preloader {
+                padding: 20px;
+            }
+            
             .liquid-glass-container {
-                padding: 40px 28px;
+                padding: 50px 30px;
                 width: 92%;
                 max-width: none;
                 border-radius: 24px;
             }
 
             .preloader-logo {
-                width: 70px;
-                height: 70px;
-                border-radius: 18px;
+                width: 180px;
+                height: auto;
+                max-width: 75%;
+            }
+            
+            .loading-text {
+                font-size: 19px;
+                font-weight: 500;
+                color: rgba(255, 255, 255, 0.95);
+                letter-spacing: -0.2px;
+            }
+            
+            .loading-text-container {
+                margin-top: 45px;
+                min-height: 55px;
+                padding: 0 10px;
+            }
+            
+            .loading-dots {
+                margin-top: 28px;
+                gap: 9px;
+            }
+            
+            .loading-dots .dot {
+                width: 9px;
+                height: 9px;
             }
 
             .logo-container {
-                margin-bottom: 20px;
+                margin-bottom: 35px;
             }
-
-            .welcome-title {
-                font-size: 28px;
-            }
-
-            .welcome-subtitle {
-                font-size: 15px;
-                margin-bottom: 36px;
-            }
-
-            .continue-btn {
-                padding: 13px 28px;
-                font-size: 16px;
-                border-radius: 12px;
+            
+            .glass-content {
+                width: 100%;
             }
 
             .wave1 {
@@ -690,14 +725,16 @@
             </div>
             <div class="glass-content">
                 <div class="logo-container">
-                    <img src="./assets/images/my-avatar.png" alt="Logo" class="preloader-logo">
+                    <img src="./assets/images/mgs.svg" alt="MGS Logo" class="preloader-logo">
                 </div>
-                <h1 class="welcome-title">Добро пожаловать</h1>
-                <p class="welcome-subtitle">Портфолио Мадибаева Александра</p>
-                <button class="continue-btn" id="continueBtn">
-                    <span>Продолжить</span>
-                    <ion-icon name="arrow-forward-outline"></ion-icon>
-                </button>
+                <div class="loading-text-container">
+                    <p class="loading-text" id="loadingText">Загружаем креативность...</p>
+                </div>
+                <div class="loading-dots">
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
             </div>
             <div class="glass-reflection"></div>
         </div>
@@ -748,7 +785,7 @@
                         </div>
 
                         <div class="contact-info">
-                            <p class="contact-title">Email</p>
+                            <p class="contact-title">Электронная почта</p>
 
                             <a href="mailto:a.madibaev@gmail.com" class="contact-link">a.madibaev@gmail.com</a>
                         </div>
@@ -845,7 +882,7 @@
                     </li>
 -->
                     <li class="navbar-item">
-                        <button type="button" class="navbar-link" data-nav-link data-i18n="nav.contact">Заказать дизайн</button>
+                        <button type="button" class="navbar-link" data-nav-link data-i18n="nav.contact">Контакты</button>
                     </li>
 
                 </ul>
@@ -870,16 +907,9 @@
 
                 <section class="about-text">
                     <p>
-                        Я — Веб/Графический дизайнер из Душанбе, Таджикистан, с более чем 5-летним опытом. Специализируюсь на создании современных, стильных и функциональных решений для бизнеса: от веб-сайтов и иллюстраций до фирменной типографики.
-                    </p>
-
-                    <p>
-                        Моя главная задача — помочь клиентам выделиться и донести своё послание до аудитории через дизайн. Каждый проект я начинаю с понимания целей и особенностей бизнеса, чтобы результат был не только красивым, но и работающим на развитие компании.
-</p>
-<p>Для моих клиентов важно, чтобы их сайт или визуальная айдентика были удобными, эстетичными и отражали уникальность бренда — именно это я закладываю в каждый проект. Я предлагаю не просто дизайн, а готовый инструмент, который помогает бизнесу выглядеть профессионально и привлекать клиентов.</p>
-
-<p></p>Опыт работы с известными брендами научил меня сочетать креативность с соблюдением строгих стандартов, работать в команде и уделять внимание каждой детали. Это позволяет мне создавать дизайн, который соответствует ожиданиям и вдохновляет новыми возможностями.</p>
-                    </p>
+                        Я занимаюсь разработкой визуальной айдентики и веб-дизайна, создавая современные решения, которые помогают бизнесам выделяться и расти уже более 5 лет.
+                        <br> Cоздаю современные и эффективные решения для бизнеса — от сайтов до фирменного стиля. 
+                         Мой дизайн помогает брендам выделяться, вызывать доверие и выглядеть профессионально.</p>
                 </section>
 
 
@@ -900,10 +930,10 @@
                             </div>
 
                             <div class="service-content-box">
-                                <h4 class="h4 service-item-title">Графический/Веб дизайн</h4>
+                                <h4 class="h4 service-item-title">Графический / веб-дизайн</h4>
 
                                 <p class="service-item-text">
-                                    Самые современные и высококачественные дизайны, созданные на профессиональном уровне.
+                                    Создаю современные визуальные решения — от интерфейсов до брендинга.
                                 </p>
                             </div>
 
@@ -919,7 +949,7 @@
                                 <h4 class="h4 service-item-title">Веб-разработка</h4>
 
                                 <p class="service-item-text">
-                                    Высококачественная разработка сайтов на профессиональном уровне.
+                                    Разрабатываю сайты, которые сочетают эстетику, скорость и удобство. Всё — на надёжной и адаптивной основе.
                                 </p>
                             </div>
 
@@ -935,7 +965,7 @@
                                 <h4 class="h4 service-item-title">Адаптивные веб-страницы</h4>
 
                                 <p class="service-item-text">
-                                    Я создаю адаптивные веб-страницы для удобства на любом устройстве.
+                                    Делаю страницы, одинаково удобные на телефоне, планшете и компьютере. Ваш сайт всегда выглядит идеально.
                                 </p>
                             </div>
 
@@ -951,7 +981,7 @@
                                 <h4 class="h4 service-item-title">Фоторетушь</h4>
 
                                 <p class="service-item-text">
-                                    Я создаю высококачественные фоторетуши для любой категории на профессиональном уровне.
+                                    Корректирую снимки профессионально и с вкусом — подчёркиваю естественную красоту без перегрузки эффектами.
                                 </p>
                             </div>
 
@@ -1099,80 +1129,152 @@
 
                 <section class="clients">
 
-                    <h3 class="h3 clients-title">Clients</h3>
+                    <h3 class="h3 clients-title">Клиенты</h3>
 
                     <div class="clients-wrapper">
                         <ul class="clients-list has-scrollbar" data-clients-list>
 
                         <li class="clients-item">
                             <a href="https://megafon.tj" target="_blank" rel="noopener">
-                                <img src="https://www.megafon.tj/bitrix/templates/megafon/i/horizontal-logo.png" alt="Мегафон Таджикистан">
+                                <div class="client-logo-wrapper">
+                                    <img src="./assets/images/clients/megafon.svg" alt="Мегафон Таджикистан">
+                                </div>
                             </a>
                         </li>
 
                         <li class="clients-item">
                             <a href="https://tcell.tj" target="_blank" rel="noopener">
-                                <img src="http://pressa.tcell.tj/img/svg/logo.svg" alt="Tcell">
+                                <div class="client-logo-wrapper">
+                                    <img src="./assets/images/clients/tcell.svg" alt="Tcell">
+                                </div>
                             </a>
                         </li>
 
                         <li class="clients-item">
                             <a href="https://www.akdn.org" target="_blank" rel="noopener">
-                                <img src="https://the.akdn/_next/image?url=https%3A%2F%2Fstatic.the.akdn%2F53832%2F1655324382-akdn_footer_1a.png&w=256&q=75" alt="Aga Khan">
+                                <div class="client-logo-wrapper">
+                                    <img src="./assets/images/clients/akdn.svg" alt="Aga Khan Development Network">
+                                </div>
+                            </a>
+                        </li>
+
+                        <li class="clients-item">
+                            <a href="https://www.akdn.org" target="_blank" rel="noopener">
+                                <div class="client-logo-wrapper">
+                                    <img src="./assets/images/clients/agakhanfoundation.svg" alt="Aga Khan Foundation">
+                                </div>
+                            </a>
+                        </li>
+
+                        <li class="clients-item">
+                            <a href="https://www.akdn.org" target="_blank" rel="noopener">
+                                <div class="client-logo-wrapper">
+                                    <img src="./assets/images/clients/Aga%20Khan%20Agency%20for%20Habitat.svg" alt="Aga Khan Agency for Habitat">
+                                </div>
+                            </a>
+                        </li>
+
+                        <li class="clients-item">
+                            <a href="https://www.akdn.org" target="_blank" rel="noopener">
+                                <div class="client-logo-wrapper">
+                                    <img src="./assets/images/clients/Aga%20Khan%20Agency%20for%20Microfinance.svg" alt="Aga Khan Agency for Microfinance">
+                                </div>
+                            </a>
+                        </li>
+
+                        <li class="clients-item">
+                            <a href="https://www.akdn.org" target="_blank" rel="noopener">
+                                <div class="client-logo-wrapper">
+                                    <img src="./assets/images/clients/agakhanhealthservices.svg" alt="Aga Khan Health Services">
+                                </div>
                             </a>
                         </li>
 
                         <li class="clients-item">
                             <a href="https://mfa.tj" target="_blank" rel="noopener">
-                                <img src="./assets/images/mfa.svg" alt="МИД РТ">
+                                <div class="client-logo-wrapper">
+                                    <img src="./assets/images/clients/MINISTRY%20OF%20FOREIGN%20AFFAIRS%20OF%20THE%20REPUBLIC%20OF%20TAJIKISTAN.svg" alt="МИД РТ">
+                                </div>
                             </a>
                         </li>
 
                         <li class="clients-item">
-                            <a href="#">
-                                <img src="./assets/images/HARF.svg" alt="HARF">
+                            <a href="https://harf-izdat.com/" target="_blank" rel="noopener">
+                                <div class="client-logo-wrapper">
+                                    <img src="./assets/images/clients/harf.svg" alt="HARF">
+                                </div>
                             </a>
                         </li>
 
                         <li class="clients-item">
                             <a href="https://septik-ekoneva.ru/" target="_blank" rel="noopener">
-                                <img src="./assets/images/ekoneva.svg" alt="EkoNeva">
+                                <div class="client-logo-wrapper">
+                                    <img src="./assets/images/clients/ekoneva.svg" alt="EkoNeva">
+                                </div>
                             </a>
                         </li>
 
                         <li class="clients-item">
                             <a href="https://www.samsung.com/kz_ru/" target="_blank" rel="noopener">
-                                <img src="./assets/images/Samsung_Orig_Wordmark_BLUE_RGB.png" alt="Samsung">
+                                <div class="client-logo-wrapper">
+                                    <img src="./assets/images/clients/samsung.svg" alt="Samsung">
+                                </div>
                             </a>
                         </li>
 
                         <li class="clients-item">
                             <a href="#">
-                                <img src="./assets/images/safotaxi.svg" alt="Safo Taxi">
+                                <div class="client-logo-wrapper">
+                                    <img src="./assets/images/clients/safotaxi.svg" alt="Safo Taxi">
+                                </div>
                             </a>
                         </li>
 
                         <li class="clients-item">
-                            <a href="#">
-                                <img src="./assets/images/arzy.svg" alt="ARZYSHMIT">
+                            <a href="https://www.instagram.com/arzyshmit.store/" target="_blank" rel="noopener">
+                                <div class="client-logo-wrapper">
+                                    <img src="./assets/images/clients/arzy.svg" alt="ARZYSHMIT">
+                                </div>
                             </a>
                         </li>
 
                         <li class="clients-item">
-                            <a href="#">
-                                <img src="./assets/images/ATS.svg" alt="ATS Generation">
+                            <a href="https://atsgen.tj/" target="_blank" rel="noopener">
+                                <div class="client-logo-wrapper">
+                                    <img src="./assets/images/clients/ats.svg" alt="ATS Generation">
+                                </div>
                             </a>
                         </li>
 
                         <li class="clients-item">
                             <a href="https://alif.tj" target="_blank" rel="noopener">
-                                <img src="./assets/images/ALIF.svg" alt="Alif Bank">
+                                <div class="client-logo-wrapper">
+                                    <img src="./assets/images/clients/alif.svg" alt="Alif Bank">
+                                </div>
                             </a>
                         </li>
 
                         <li class="clients-item">
-                            <a href="#">
-                                <img src="./assets/images/Buddy Shop.svg" alt="Buddy Shop">
+                            <a href="http://instagram.com/Buddy_Shop.tj/" target="_blank" rel="noopener">
+                                <div class="client-logo-wrapper">
+                                    <img src="./assets/images/clients/bshop.svg" alt="Buddy Shop">
+                                </div>
+                            </a>
+                        </li>
+
+                        <li class="clients-item">
+                            <a href="https://www.instagram.com/stroyhouse.tj/" target="_blank" rel="noopener">
+                                <div class="client-logo-wrapper">
+                                    <img src="./assets/images/clients/stroi%20house.svg" alt="Stroy House">
+                                </div>
+                            </a>
+                        </li>
+
+                        <li class="clients-item">
+                            <a href="https://worldlawtj.org/" target="_blank" rel="noopener">
+                                <div class="client-logo-wrapper">
+                                    <img src="./assets/images/clients/theworldoflaw.svg" alt="World of Law">
+                                </div>
                             </a>
                         </li>
 
@@ -1196,7 +1298,7 @@
             <article class="resume" data-page="resume">
 
                 <header>
-                    <h2 class="h2 article-title">Resume</h2>
+                    <h2 class="h2 article-title">Резюме</h2>
                 </header>
 
                 <section class="timeline">
@@ -1206,45 +1308,55 @@
                             <ion-icon name="file-tray-full"></ion-icon>
                         </div>
 
-                        <h3 class="h3">Experience</h3>
+                        <h3 class="h3">Опыт работы</h3>
                     </div>
 
                     <ol class="timeline-list">
 
                         <li class="timeline-item">
 
-                            <h4 class="h4 timeline-item-title">Private orders</h4>
+                            <h4 class="h4 timeline-item-title">Индивидуальные проекты</h4>
 
-                            <span>2015 — Present</span>
+                            <span>2015 — настоящее время</span>
 
                             <p class="timeline-text">
-                                My private orders in web/graphic design are personalized projects tailored to clients' preferences. I aim to deliver creative and ready-to-use products that enhance their businesses.
+                                Разрабатываю персональные проекты в области веб- и графического дизайна, ориентируясь на цели и стиль каждого клиента. Создаю креативные и готовые к использованию решения, которые помогают брендам выделяться и развиваться.
                             </p>
 
                         </li>
 
                         <li class="timeline-item">
 
-                            <h4 class="h4 timeline-item-title">Advertising Agency "Profi Print" - Senior graphic/web designer</h4>
+                            <h4 class="h4 timeline-item-title">Типография полного цикла "Эко Принт" — Графический дизайнер / верстальщик</h4>
+
+                            <span>2022 — настоящее время</span>
+
+                            <p class="timeline-text">
+                                Занимаюсь разработкой макетов и полиграфической продукции — от книг и брошюр до рекламных и корпоративных материалов. Разрабатываю визуальные концепции, подбираю шрифты и композиции, готовлю файлы к печати, обеспечивая качество и точность исполнения. Работаю над созданием фирменных стилей и визуальной айдентики для клиентов типографии.
+                            </p>
+
+                        </li>
+
+                        <li class="timeline-item">
+
+                            <h4 class="h4 timeline-item-title">Рекламное агентство "Profi Print" — Ведущий веб/графический дизайнер</h4>
 
                             <span>2017 — 2019</span>
 
                             <p class="timeline-text">
-                                I worked as a senior graphic/web designer at the Profi Print advertising agency. My role was to develop graphic projects and web design, including design conceptualization, creation of visual elements for advertising campaigns, development of website
-                                interfaces, and the creation of graphic materials for printing. As a senior designer, I also led the team, ensuring consistency and quality throughout the design process in the agency's projects.
+                                Руководил направлением дизайна и участвовал в разработке рекламных и веб-проектов. Создавал визуальные концепции, дизайн интерфейсов сайтов и рекламные материалы для digital и офлайн-кампаний. Координировал работу команды дизайнеров, следил за качеством, единым стилем и соблюдением сроков.
                             </p>
 
                         </li>
 
                         <li class="timeline-item">
 
-                            <h4 class="h4 timeline-item-title">JSC "Viza Promo" - Graphic designer</h4>
+                            <h4 class="h4 timeline-item-title">АО "Viza Promo" — Бренд-дизайнер</h4>
 
                             <span>2013 — 2015</span>
 
                             <p class="timeline-text">
-                                I worked as a graphic designer at JSC "Viza Promo," a company specializing in souvenir products. My role involved designing graphics for various souvenir items such as mugs, t-shirts, keychains, and other items used for corporate gifts, merchandising,
-                                or promotional campaigns.
+                                Разрабатывал дизайн сувенирной и корпоративной продукции — кружек, футболок, брелоков и других промо-изделий. Создавал визуальные решения, усиливающие узнаваемость брендов и поддерживающие маркетинговые кампании.
                             </p>
 
                         </li>
@@ -1260,19 +1372,27 @@
                             <ion-icon name="book"></ion-icon>
                         </div>
 
-                        <h3 class="h3">Education</h3>
+                        <h3 class="h3">Образование</h3>
                     </div>
 
                     <ol class="timeline-list">
 
                         <li class="timeline-item">
 
-                            <h4 class="h4 timeline-item-title">University ITMO</h4>
-
-                            <span>2021 — Present</span>
+                            <div class="timeline-item-content">
+                                <a href="https://fitp.itmo.ru/p/about-fitp/753" target="_blank" rel="noopener" class="timeline-item-logo-link">
+                                    <img src="./assets/images/itmo-logo.png" alt="ИТМО" class="timeline-item-logo" width="80" height="80">
+                                </a>
+                                <div class="timeline-item-text-wrapper">
+                                    <h4 class="h4 timeline-item-title">Университет ИТМО</h4>
+                                    <span>2021 — настоящее время</span>
+                                </div>
+                            </div>
 
                             <p class="timeline-text">
-                                Software Enginereering.
+                                Учусь на факультете информационных технологий и программирования (ФИТиП), где <span class="easter-egg-trigger" data-easter-egg>
+                                    изучаю
+                                </span> современные технологии разработки программного обеспечения и работу с IT-проектами.
                             </p>
 
                         </li>
@@ -1282,12 +1402,12 @@
                 </section>
 
                 <section class="skill">
-                    <h3 class="h3 skills-title">My skills</h3>
+                    <h3 class="h3 skills-title">Мои навыки</h3>
                     <ul class="skills-list content-card">
                         <li class="skills-item">
                             <div class="title-wrapper">
                                 <i class="fas fa-code skill-icon"></i>
-                                <h5 class="h5">Web design</h5>
+                                <h5 class="h5">Веб-дизайн и разработка</h5>
                                 <data value="80">80%</data>
                             </div>
                             <div class="skill-progress-bg">
@@ -1297,7 +1417,7 @@
                         <li class="skills-item">
                             <div class="title-wrapper">
                                 <i class="fas fa-paint-brush skill-icon"></i>
-                                <h5 class="h5">Graphic design</h5>
+                                <h5 class="h5">Графика и визуализация</h5>
                                 <data value="95">95%</data>
                             </div>
                             <div class="skill-progress-bg">
@@ -1307,7 +1427,7 @@
                         <li class="skills-item">
                             <div class="title-wrapper">
                                 <i class="fas fa-landmark skill-icon"></i>
-                                <h5 class="h5">Branding</h5>
+                                <h5 class="h5">Фирменный стиль</h5>
                                 <data value="90">90%</data>
                             </div>
                             <div class="skill-progress-bg">
@@ -1317,7 +1437,7 @@
                         <li class="skills-item">
                             <div class="title-wrapper">
                                 <i class="fas fa-cloud skill-icon"></i>
-                                <h5 class="h5">Adobe Pack</h5>
+                                <h5 class="h5">Adobe Creative Suite</h5>
                                 <data value="90">90%</data>
                             </div>
                             <div class="skill-progress-bg">
@@ -1327,7 +1447,7 @@
                         <li class="skills-item">
                             <div class="title-wrapper">
                                 <i class="fas fa-robot skill-icon"></i>
-                                <h5 class="h5">AI Experience</h5>
+                                <h5 class="h5">Искусственный интеллект</h5>
                                 <data value="60">60%</data>
                             </div>
                             <div class="skill-progress-bg">
@@ -1350,7 +1470,7 @@
             <article class="portfolio" data-page="portfolio">
 
                 <header>
-                    <h2 class="h2 article-title">Portfolio</h2>
+                    <h2 class="h2 article-title">Портфолио</h2>
                 </header>
 
                 <section class="projects">
@@ -1358,19 +1478,19 @@
                     <ul class="filter-list">
 
                         <li class="filter-item">
-                            <button type="button" class="active" data-filter-btn>All</button>
+                            <button type="button" class="active" data-filter-btn>Все</button>
                         </li>
 
                         <li class="filter-item">
-                            <button type="button" data-filter-btn data-select-item>Web Design</button>
+                            <button type="button" data-filter-btn data-select-item>Веб-дизайн</button>
                         </li>
 
                         <li class="filter-item">
-                            <button type="button" data-filter-btn data-select-item>Graphic Design</button>
+                            <button type="button" data-filter-btn data-select-item>Графический дизайн</button>
                         </li>
 
                         <li class="filter-item">
-                            <button type="button" data-filter-btn data-select-item>Branding</button>
+                            <button type="button" data-filter-btn data-select-item>Брендинг</button>
                         </li>
 
                     </ul>
@@ -1379,7 +1499,7 @@
 
                         <button type="button" class="filter-select" data-select>
 
-              <span class="select-value" data-selecct-value>Select category</span>
+              <span class="select-value" data-selecct-value>Выберите категорию</span>
 
               <span class="select-icon">
                 <ion-icon name="chevron-down"></ion-icon>
@@ -1390,19 +1510,19 @@
                         <ul class="select-list">
 
                             <li class="filter-item">
-                                <button type="button" class="active" data-select-item data-filter-btn>All</button>
+                                <button type="button" class="active" data-select-item data-filter-btn>Все</button>
                             </li>
 
                             <li class="filter-item">
-                                <button type="button" data-select-item data-filter-btn>Web Design</button>
+                                <button type="button" data-select-item data-filter-btn>Веб-дизайн</button>
                             </li>
 
                             <li class="filter-item">
-                                <button type="button" data-select-item data-filter-btn>Graphic Design</button>
+                                <button type="button" data-select-item data-filter-btn>Графический дизайн</button>
                             </li>
 
                             <li class="filter-item">
-                                <button type="button" data-select-item data-filter-btn>Branding</button>
+                                <button type="button" data-select-item data-filter-btn>Брендинг</button>
                             </li>
 
                         </ul>
@@ -1412,62 +1532,62 @@
                     <ul class="project-list">
 
                         <li class="project-item  active" data-filter-item data-category="graphic design">
-                            <a href="javascript:void(0);" data-project-url="./assets/images/11.jpg" data-project-title="The concept of advertising 'CityLight' for Alif Bank" data-project-category="Graphic Design">
+                            <a href="javascript:void(0);" data-project-url="./assets/images/11.jpg" data-project-title="Концепция рекламного баннера 'Oliver on Spotify'" data-project-category="Графический дизайн">
 
                                 <figure class="project-img">
                                     <div class="project-item-icon-box">
                                         <ion-icon name="eye-outline"></ion-icon>
                                     </div>
 
-                                    <img src="./assets/images/11.jpg" alt="The concept of advertising banner 'Oliver on Spotify'" loading="lazy">
+                                    <img src="./assets/images/11.jpg" alt="Концепция рекламного баннера 'Oliver on Spotify'" loading="lazy">
                                 </figure>
 
-                                <h3 class="project-title">The concept of advertising banner 'Oliver on Spotify' </h3>
+                                <h3 class="project-title">Концепция рекламного баннера 'Oliver on Spotify'</h3>
 
-                                <p class="project-category">Graphic Design</p>
+                                <p class="project-category">Графический дизайн</p>
 
                             </a>
                         </li>
 
                         <li class="project-item  active" data-filter-item data-category="graphic design">
-                            <a href="javascript:void(0);" data-project-url="./assets/images/14.jpg" data-project-title="Design preview for YouTube" data-project-category="Graphic Design">
+                            <a href="javascript:void(0);" data-project-url="./assets/images/14.jpg" data-project-title="Дизайн-превью для YouTube" data-project-category="Графический дизайн">
 
                                 <figure class="project-img">
                                     <div class="project-item-icon-box">
                                         <ion-icon name="eye-outline"></ion-icon>
                                     </div>
 
-                                    <img src="./assets/images/14.jpg" alt="Design preview for YouTube" loading="lazy">
+                                    <img src="./assets/images/14.jpg" alt="Дизайн-превью для YouTube" loading="lazy">
                                 </figure>
 
-                                <h3 class="project-title">Design preview for YouTube</h3>
+                                <h3 class="project-title">Дизайн-превью для YouTube</h3>
 
-                                <p class="project-category">Graphic Design</p>
+                                <p class="project-category">Графический дизайн</p>
 
                             </a>
                         </li>
 
                         <li class="project-item  active" data-filter-item data-category="web design">
-                            <a href="javascript:void(0);" data-project-url="./assets/images/15.jpg" data-project-title="Infographics for marketplaces" data-project-category="Web design">
+                            <a href="javascript:void(0);" data-project-url="./assets/images/15.jpg" data-project-title="Инфографика для маркетплейсов" data-project-category="Веб-дизайн">
 
                                 <figure class="project-img">
                                     <div class="project-item-icon-box">
                                         <ion-icon name="eye-outline"></ion-icon>
                                     </div>
 
-                                    <img src="./assets/images/15.jpg" alt="Infographics for marketplaces" loading="lazy">
+                                    <img src="./assets/images/15.jpg" alt="Инфографика для маркетплейсов" loading="lazy">
                                 </figure>
 
-                                <h3 class="project-title">Infographics for marketplaces</h3>
+                                <h3 class="project-title">Инфографика для маркетплейсов</h3>
 
-                                <p class="project-category">Web Design</p>
+                                <p class="project-category">Веб-дизайн</p>
 
                             </a>
                         </li>
 
 
                         <li class="project-item  active" data-filter-item data-category="branding">
-                            <a href="javascript:void(0);" data-project-url="./assets/images/project-7.jpg" data-project-title="Дизайн кастомных стикеров для ARZYSHMIT" data-project-category="Graphic Design">
+                            <a href="javascript:void(0);" data-project-url="./assets/images/project-7.jpg" data-project-title="Дизайн кастомных стикеров для ARZYSHMIT" data-project-category="Брендинг">
 
                                 <figure class="project-img">
                                     <div class="project-item-icon-box">
@@ -1694,7 +1814,7 @@
             <article class="contact" data-page="contact">
 
                 <header>
-                    <h2 class="h2 article-title">Contact</h2>
+                    <h2 class="h2 article-title">Контакты</h2>
                 </header>
 
                 <section class="mapbox" data-mapbox>
@@ -1705,24 +1825,24 @@
                 </section>
 
                 <section class="contact-form">
-                    <h3 class="h3 form-title">Contact Form</h3>
+                    <h3 class="h3 form-title">Закижи дизайн</h3>
                     <form action="https://getform.io/f/zbxddnkb" method="POST" class="form" data-form>
                         <div class="input-wrapper">
-                            <input type="text" name="fullname" class="form-input" placeholder="Full name" required data-form-input>
-                            <input type="email" name="email" class="form-input" placeholder="Email address" required data-form-input>
-                            <input type="tel" name="phone" class="form-input" placeholder="Phone number" required data-form-input>
+                            <input type="text" name="fullname" class="form-input" placeholder="Полное имя" required data-form-input>
+                            <input type="email" name="email" class="form-input" placeholder="Адрес электронной почты" required data-form-input>
+                            <input type="tel" name="phone" class="form-input" placeholder="Номер телефона" required data-form-input>
 
                         </div>
-                        <textarea name="message" class="form-input" placeholder="Your Message" required data-form-input></textarea>
-                        <label for="file-upload" class="file-upload-label">Прикрепить файл</label>
-                        <input type="file" name="file" id="file-upload" class="form-input" required data-form-input>
+                        <textarea name="message" class="form-input" placeholder="Ваше сообщение" required data-form-input></textarea>
+                        <label for="file-upload" class="file-upload-label">
+                            <ion-icon name="attach-outline"></ion-icon>
+                            <span>Прикрепить файл</span>
+                        </label>
+                        <input type="file" name="file" id="file-upload" class="file-input" required data-form-input>
                         <button class="form-btn" type="submit" data-form-btn="">
             <ion-icon name="paper-plane" role="img" class="md hydrated" aria-label="paper plane"></ion-icon>
-            <span>Send Message</span>
+            <span>Отправить сообщение</span>
         </button>
-
-                        <!-- Скрытое поле для указания вашего Getform endpoint -->
-                        <input type="hidden" name="form_id" value="your_getform_endpoint_here">
                     </form>
                 </section>
 
@@ -1816,16 +1936,6 @@
         </div>
     </div>
 
-    <!-- Language floating widget -->
-    <div class="lang-widget" data-lang-widget>
-        <button type="button" class="lang-fab" data-lang-widget-toggle aria-label="Switch language">
-            <ion-icon name="language"></ion-icon>
-        </button>
-        <div class="lang-panel" data-lang-panel>
-            <button type="button" class="lang-option" data-lang-option data-lang="en">EN</button>
-            <button type="button" class="lang-option" data-lang-option data-lang="ru">RU</button>
-        </div>
-    </div>
 
 
 
@@ -1885,7 +1995,7 @@
                     'select.category': 'Select category'
                 }
             };
-            let currentLang = 'en';
+            let currentLang = 'ru';
 
             function applyLang(lang) {
                 currentLang = lang;
@@ -1903,7 +2013,7 @@
                 }
             }
 
-            applyLang('en');
+            applyLang('ru');
 
             const navLinks = document.querySelectorAll('[data-nav-link]');
             const pages = document.querySelectorAll('[data-page]');
@@ -1924,7 +2034,21 @@
                     this.classList.add('active');
                     
                     // Находим соответствующую страницу
-                    const pageName = this.textContent.toLowerCase();
+                    const i18nKey = this.getAttribute('data-i18n');
+                    let pageName = '';
+                    
+                    if (i18nKey === 'nav.about') {
+                        pageName = 'about';
+                    } else if (i18nKey === 'nav.resume') {
+                        pageName = 'resume';
+                    } else if (i18nKey === 'nav.portfolio') {
+                        pageName = 'portfolio';
+                    } else if (i18nKey === 'nav.contact') {
+                        pageName = 'contact';
+                    } else {
+                        pageName = this.textContent.toLowerCase();
+                    }
+                    
                     const targetPage = document.querySelector(`[data-page="${pageName}"]`);
                     
                     if (targetPage) {
@@ -1932,6 +2056,18 @@
                         console.log('Переключились на страницу:', pageName);
                     } else {
                         console.log('Страница не найдена:', pageName);
+                    }
+                    
+                    // Скролл вверх для мобильной версии (с небольшой задержкой для портфолио)
+                    if (window.innerWidth <= 767) {
+                        // Для портфолио даем время на рендеринг
+                        const delay = pageName === 'portfolio' ? 100 : 0;
+                        setTimeout(() => {
+                            window.scrollTo({
+                                top: 0,
+                                behavior: 'smooth'
+                            });
+                        }, delay);
                     }
                 });
             });
@@ -2032,17 +2168,23 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 
 <script>
-// Автопрокрутка карусели клиентов для мобильной версии - запускается сразу
+// Автопрокрутка карусели клиентов для мобильной и десктопной версии
 (function() {
     let clientsList = null;
     let autoScrollInterval = null;
+    let animationFrameId = null;
     let isUserScrolling = false;
     let scrollTimeout = null;
     let currentIndex = 0;
-    const scrollSpeed = 3000;
+    const mobileScrollSpeed = 3000;
+    const desktopScrollStep = 0.25; // Шаг прокрутки в пикселях - уменьшен для более плавной анимации (60fps)
     
     function isMobile() {
         return window.innerWidth >= 320 && window.innerWidth < 768;
+    }
+    
+    function isDesktop() {
+        return window.innerWidth >= 768;
     }
     
     function getClientsList() {
@@ -2070,8 +2212,43 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
     
+    // Функция плавной прокрутки для десктопа с использованием requestAnimationFrame
+    function smoothDesktopScroll() {
+        if (isUserScrolling || !isDesktop()) {
+            animationFrameId = null;
+            return;
+        }
+        
+        const list = getClientsList();
+        if (!list) {
+            animationFrameId = null;
+            return;
+        }
+        
+        const maxScroll = list.scrollWidth - list.clientWidth;
+        const currentScroll = list.scrollLeft;
+        
+        if (currentScroll >= maxScroll - 0.5) {
+            // Достигли конца - плавно возвращаемся в начало
+            list.scrollTo({ left: 0, behavior: 'smooth' });
+            currentIndex = 0;
+            animationFrameId = null;
+            // Перезапускаем после возврата в начало
+            setTimeout(function() {
+                if (isDesktop() && !isUserScrolling) {
+                    startAutoScroll();
+                }
+            }, 1000);
+        } else {
+            // Очень плавная прокрутка вправо
+            list.scrollLeft += desktopScrollStep;
+            // Продолжаем анимацию
+            animationFrameId = requestAnimationFrame(smoothDesktopScroll);
+        }
+    }
+    
     function scrollToNext() {
-        if (!isMobile() || isUserScrolling) return;
+        if (isUserScrolling) return;
         
         const list = getClientsList();
         if (!list) return;
@@ -2079,23 +2256,49 @@ document.addEventListener('DOMContentLoaded', function() {
         const items = list.querySelectorAll('.clients-item');
         if (items.length === 0) return;
         
-        currentIndex = (currentIndex + 1) % items.length;
-        scrollToIndex(currentIndex);
+        // Для десктопа - используем requestAnimationFrame для максимальной плавности
+        if (isDesktop()) {
+            if (!animationFrameId) {
+                animationFrameId = requestAnimationFrame(smoothDesktopScroll);
+            }
+        } else {
+            // Для мобильной версии - по элементам (но автопрокрутка отключена)
+            // currentIndex = (currentIndex + 1) % items.length;
+            // scrollToIndex(currentIndex);
+        }
     }
     
     function startAutoScroll() {
+        // Останавливаем предыдущие анимации
         if (autoScrollInterval) {
             clearInterval(autoScrollInterval);
+            autoScrollInterval = null;
         }
-        if (isMobile() && getClientsList()) {
-            autoScrollInterval = setInterval(scrollToNext, scrollSpeed);
+        if (animationFrameId) {
+            cancelAnimationFrame(animationFrameId);
+            animationFrameId = null;
         }
+        
+        const list = getClientsList();
+        if (!list) return;
+        
+        // Автопрокрутка только для десктопа
+        if (isDesktop()) {
+            // Для десктопа используем requestAnimationFrame для максимальной плавности
+            // Запускаем сразу через requestAnimationFrame
+            animationFrameId = requestAnimationFrame(smoothDesktopScroll);
+        }
+        // На мобильных автопрокрутка отключена
     }
     
     function stopAutoScroll() {
         if (autoScrollInterval) {
             clearInterval(autoScrollInterval);
             autoScrollInterval = null;
+        }
+        if (animationFrameId) {
+            cancelAnimationFrame(animationFrameId);
+            animationFrameId = null;
         }
     }
     
@@ -2114,11 +2317,25 @@ document.addEventListener('DOMContentLoaded', function() {
         list.addEventListener('touchend', function() {
             setTimeout(function() {
                 isUserScrolling = false;
-                if (isMobile()) {
-                    startAutoScroll();
-                }
+                // Автопрокрутка отключена на мобильных
             }, 1000);
         }, { passive: true });
+        
+        // Обработчики для мыши (десктоп)
+        let mouseEntered = false;
+        list.addEventListener('mouseenter', function() {
+            mouseEntered = true;
+            stopAutoScroll();
+        });
+        
+        list.addEventListener('mouseleave', function() {
+            mouseEntered = false;
+            isUserScrolling = false;
+            // Автопрокрутка только для десктопа
+            if (isDesktop()) {
+                startAutoScroll();
+            }
+        });
         
         list.addEventListener('scroll', function() {
             isUserScrolling = true;
@@ -2126,20 +2343,21 @@ document.addEventListener('DOMContentLoaded', function() {
             clearTimeout(scrollTimeout);
             scrollTimeout = setTimeout(function() {
                 isUserScrolling = false;
-                if (isMobile()) {
+                // Автопрокрутка только для десктопа
+                if (!mouseEntered && isDesktop()) {
                     startAutoScroll();
                 }
-            }, 1500);
+            }, isDesktop() ? 2000 : 1500);
         }, { passive: true });
         
-        // Запускаем автопрокрутку
-        if (isMobile()) {
-            currentIndex = 0;
+        // Запускаем автопрокрутку только для десктопа
+        if (isDesktop()) {
+            // Для десктопа запускаем сразу
             setTimeout(function() {
-                scrollToIndex(0);
                 startAutoScroll();
-            }, 500);
+            }, 1000);
         }
+        // На мобильных автопрокрутка отключена
     }
     
     // Пробуем запустить несколько раз для надежности
@@ -2170,11 +2388,12 @@ document.addEventListener('DOMContentLoaded', function() {
             mutations.forEach(function(mutation) {
                 if (mutation.attributeName === 'class') {
                     const isActive = aboutPage.classList.contains('active');
-                    if (isActive && isMobile()) {
+                    if (isActive) {
                         setTimeout(function() {
-                            currentIndex = 0;
-                            scrollToIndex(0);
-                            startAutoScroll();
+                            // Автопрокрутка только для десктопа
+                            if (isDesktop()) {
+                                startAutoScroll();
+                            }
                         }, 300);
                     } else {
                         stopAutoScroll();
@@ -2192,50 +2411,19 @@ document.addEventListener('DOMContentLoaded', function() {
         resizeTimeout = setTimeout(function() {
             stopAutoScroll();
             isUserScrolling = false;
-            if (isMobile()) {
-                currentIndex = 0;
+            // Автопрокрутка только для десктопа
+            if (isDesktop()) {
                 setTimeout(function() {
-                    scrollToIndex(0);
                     startAutoScroll();
                 }, 300);
             }
+            // На мобильных автопрокрутка отключена
         }, 300);
     });
 })();
 </script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
-            // Language floating widget logic
-            (function(){
-                const widget = document.querySelector('[data-lang-widget]');
-                const fab = document.querySelector('[data-lang-widget-toggle]');
-                const panel = document.querySelector('[data-lang-panel]');
-                const options = document.querySelectorAll('[data-lang-option]');
-                if (fab && panel) {
-                    fab.addEventListener('click', function(e){
-                        e.stopPropagation();
-                        panel.classList.toggle('active');
-                    });
-                    document.addEventListener('click', function(e){
-                        if (widget && !widget.contains(e.target)) panel.classList.remove('active');
-                    });
-                }
-                options.forEach(btn => {
-                    btn.addEventListener('click', function(){
-                        const lang = this.getAttribute('data-lang') || 'en';
-                        // прямой вызов i18n без кнопки в хедере
-                        const eventApply = new CustomEvent('apply-lang', { detail: { lang } });
-                        document.dispatchEvent(eventApply);
-                        panel.classList.remove('active');
-                    });
-                });
-
-                // Глобальное событие для смены языка
-                document.addEventListener('apply-lang', function(e){
-                    const lang = (e.detail && e.detail.lang) || 'en';
-                    if (typeof applyLang === 'function') applyLang(lang);
-                });
-            })();
             const filterItems = document.querySelectorAll('[data-filter-item]');
             const filterBtns = document.querySelectorAll('[data-filter-btn]');
             const select = document.querySelector('[data-select]');
@@ -2251,10 +2439,19 @@ document.addEventListener('DOMContentLoaded', function() {
             const portfolioModalCategory = document.querySelector('[data-portfolio-modal-category]');
 
             const applyFilter = (value) => {
-                const selectedValue = (value || 'all').toLowerCase().trim();
+                const selectedValue = (value || 'Все').toLowerCase().trim();
+                // Маппинг русских названий на английские категории
+                const categoryMap = {
+                    'все': 'all',
+                    'веб-дизайн': 'web design',
+                    'графический дизайн': 'graphic design',
+                    'брендинг': 'branding'
+                };
+                const mappedValue = categoryMap[selectedValue] || selectedValue;
+                
                 filterItems.forEach((item) => {
                     const cat = (item.dataset.category || '').toLowerCase().trim();
-                    if (selectedValue === 'all' || selectedValue === cat) {
+                    if (mappedValue === 'all' || mappedValue === cat) {
                         item.classList.add('active');
                     } else {
                         item.classList.remove('active');
@@ -2297,7 +2494,33 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
             });
 
-            applyFilter('all');
+            // Применяем фильтр только когда страница портфолио активна
+            const portfolioPage = document.querySelector('[data-page="portfolio"]');
+            if (portfolioPage && portfolioPage.classList.contains('active')) {
+                applyFilter('all');
+            }
+            
+            // Применяем фильтр при переключении на портфолио (оптимизировано)
+            const portfolioObserver = new MutationObserver((mutations) => {
+                mutations.forEach((mutation) => {
+                    if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
+                        const target = mutation.target;
+                        if (target === portfolioPage && target.classList.contains('active')) {
+                            // Используем requestAnimationFrame для оптимизации
+                            requestAnimationFrame(() => {
+                                applyFilter('all');
+                            });
+                        }
+                    }
+                });
+            });
+            
+            if (portfolioPage) {
+                portfolioObserver.observe(portfolioPage, {
+                    attributes: true,
+                    attributeFilter: ['class']
+                });
+            }
 
             // ---------- Portfolio modal logic ----------
             const openPortfolioModal = (url, title, category) => {
@@ -2393,11 +2616,53 @@ document.addEventListener('DOMContentLoaded', function() {
             document.body.classList.add('preloader-active');
             
             const preloader = document.getElementById('preloader');
-            const continueBtn = document.getElementById('continueBtn');
+            const loadingText = document.getElementById('loadingText');
+            
+            // Список забавных сообщений о загрузке
+            const loadingMessages = [
+                'Загружаем креативность...',
+                'Собираем идеи в кучу...',
+                'Настраиваем пиксели...',
+                'Завариваем кофе для дизайнера...',
+                'Проверяем, всё ли на месте...',
+                'Загружаем вдохновение...',
+                'Полируем интерфейс...',
+                'Почти готово, осталось чуть-чуть...'
+            ];
+            
+            let messageIndex = 0;
+            let loadingInterval;
+            
+            // Функция для смены текста загрузки
+            function updateLoadingText() {
+                if (loadingText) {
+                    if (messageIndex < loadingMessages.length) {
+                        loadingText.style.opacity = '0';
+                        setTimeout(() => {
+                            loadingText.textContent = loadingMessages[messageIndex];
+                            loadingText.style.opacity = '1';
+                            messageIndex++;
+                        }, 200);
+                    } else {
+                        // Циклически повторяем сообщения
+                        messageIndex = 0;
+                    }
+                }
+            }
+            
+            // Меняем текст каждые 1.5 секунды
+            loadingInterval = setInterval(updateLoadingText, 1500);
+            
+            let resourcesLoaded = false;
+            let minDisplayTime = 1500; // Минимальное время показа (1.5 секунды)
+            let maxDisplayTime = 8000; // Максимальное время показа (8 секунд)
+            let startTime = Date.now();
             
             // Функция для скрытия прелоадера в стиле iOS
             function hidePreloader() {
                 if (preloader && !preloader.classList.contains('hidden')) {
+                    clearInterval(loadingInterval);
+                    
                     // Добавляем класс для плавного исчезновения
                     preloader.classList.add('hidden');
                     document.body.classList.remove('preloader-active');
@@ -2411,12 +2676,174 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
             }
             
-            // Обработчик клика по кнопке "Продолжить"
-            if (continueBtn) {
-                continueBtn.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    hidePreloader();
+            // Функция для проверки загрузки всех ресурсов
+            function checkAllResourcesLoaded() {
+                // Проверяем загрузку изображений
+                const images = document.querySelectorAll('img');
+                let imagesLoaded = 0;
+                let totalImages = images.length;
+                
+                // Проверяем загрузку карты в контактах
+                const mapIframe = document.querySelector('[data-mapbox] iframe');
+                
+                return new Promise((resolve) => {
+                    let loadedCount = 0;
+                    let timeoutId;
+                    let mapLoaded = false;
+                    
+                    // Таймаут на случай, если некоторые изображения не загрузятся
+                    timeoutId = setTimeout(() => {
+                        resolve(); // Разрешаем промис даже если не все загрузились
+                    }, 5000); // Максимум 5 секунд на загрузку изображений
+                    
+                    // Проверка загрузки карты
+                    if (mapIframe) {
+                        mapIframe.addEventListener('load', () => {
+                            mapLoaded = true;
+                            checkComplete();
+                        }, { once: true });
+                        // Если карта уже загружена
+                        if (mapIframe.contentDocument || mapIframe.contentWindow) {
+                            mapLoaded = true;
+                        }
+                    } else {
+                        mapLoaded = true; // Если карты нет, считаем загруженной
+                    }
+                    
+                    function checkComplete() {
+                        if (loadedCount === totalImages && mapLoaded) {
+                            clearTimeout(timeoutId);
+                            resolve();
+                        }
+                    }
+                    
+                    if (totalImages === 0) {
+                        checkComplete();
+                        return;
+                    }
+                    
+                    images.forEach((img) => {
+                        if (img.complete && img.naturalHeight !== 0) {
+                            loadedCount++;
+                        } else {
+                            const onLoad = () => {
+                                loadedCount++;
+                                checkComplete();
+                            };
+                            const onError = () => {
+                                loadedCount++;
+                                checkComplete();
+                            };
+                            
+                            img.addEventListener('load', onLoad, { once: true });
+                            img.addEventListener('error', onError, { once: true });
+                        }
+                    });
+                    
+                    checkComplete();
                 });
+            }
+            
+            // Функция для попытки скрыть прелоадер (с учетом минимального времени)
+            function tryHidePreloader() {
+                const elapsedTime = Date.now() - startTime;
+                const remainingTime = Math.max(0, minDisplayTime - elapsedTime);
+                
+                setTimeout(() => {
+                    if (resourcesLoaded) {
+                        hidePreloader();
+                    }
+                }, remainingTime);
+            }
+            
+            // Максимальный таймаут - на случай, если что-то пойдет не так
+            setTimeout(() => {
+                if (!resourcesLoaded) {
+                    resourcesLoaded = true;
+                    tryHidePreloader();
+                }
+            }, maxDisplayTime);
+            
+            // Ждем полной загрузки всех ресурсов
+            async function waitForFullLoad() {
+                try {
+                    // Ждем загрузки DOM с таймаутом
+                    if (document.readyState !== 'complete') {
+                        await Promise.race([
+                            new Promise((resolve) => {
+                                window.addEventListener('load', resolve, { once: true });
+                            }),
+                            new Promise((resolve) => setTimeout(resolve, 3000)) // Таймаут 3 секунды
+                        ]);
+                    }
+                    
+                    // Ждем загрузки всех изображений
+                    await checkAllResourcesLoaded();
+                    
+                    // Дополнительная небольшая задержка для завершения всех процессов
+                    await new Promise((resolve) => setTimeout(resolve, 300));
+                    
+                    // Помечаем, что ресурсы загружены
+                    resourcesLoaded = true;
+                    
+                    // Пытаемся скрыть прелоадер (с учетом минимального времени показа)
+                    tryHidePreloader();
+                } catch (error) {
+                    console.error('Ошибка при загрузке:', error);
+                    // В случае ошибки все равно скрываем прелоадер
+                    resourcesLoaded = true;
+                    tryHidePreloader();
+                }
+            }
+            
+            // Запускаем ожидание загрузки
+            waitForFullLoad();
+            
+            // Скелетная загрузка для проектов портфолио
+            function initPortfolioSkeletons() {
+                const projectImages = document.querySelectorAll('.project-item img');
+                projectImages.forEach((img) => {
+                    // Добавляем скелетон если его нет
+                    let skeleton = img.parentElement.querySelector('.project-skeleton');
+                    if (!skeleton) {
+                        skeleton = document.createElement('div');
+                        skeleton.className = 'project-skeleton';
+                        img.parentElement.insertBefore(skeleton, img);
+                    }
+                    
+                    // Обработка загрузки изображения
+                    if (img.complete && img.naturalHeight !== 0) {
+                        img.classList.add('loaded');
+                        if (skeleton) {
+                            skeleton.style.opacity = '0';
+                            setTimeout(() => skeleton.remove(), 300);
+                        }
+                    } else {
+                        img.addEventListener('load', function() {
+                            this.classList.add('loaded');
+                            const skeleton = this.parentElement.querySelector('.project-skeleton');
+                            if (skeleton) {
+                                skeleton.style.opacity = '0';
+                                setTimeout(() => skeleton.remove(), 300);
+                            }
+                        }, { once: true });
+                        
+                        img.addEventListener('error', function() {
+                            const skeleton = this.parentElement.querySelector('.project-skeleton');
+                            if (skeleton) {
+                                skeleton.style.opacity = '0';
+                                setTimeout(() => skeleton.remove(), 300);
+                            }
+                        }, { once: true });
+                    }
+                });
+            }
+            
+            // Инициализируем скелетоны после загрузки DOM
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initPortfolioSkeletons);
+            } else {
+                initPortfolioSkeletons();
             }
             
             // Опционально: скрыть прелоадер через Escape
@@ -2428,7 +2855,85 @@ document.addEventListener('DOMContentLoaded', function() {
         })();
     </script>
 
+    <!-- Popup для пасхалки - создается в body для правильного центрирования -->
+    <div class="easter-egg-overlay" id="easter-egg-overlay"></div>
+    <div class="easter-egg-tooltip" id="easter-egg-tooltip">
+        <button class="easter-egg-close" aria-label="Закрыть" type="button" id="easter-egg-close">
+            <ion-icon name="close"></ion-icon>
+        </button>
+        <span class="easter-egg-tooltip-title">Благодарность преподавателям</span>
+        <span class="easter-egg-tooltip-text">
+            Выражаю искреннюю благодарность преподавателям факультета информационных технологий и программирования (ФИТиП) за их профессионализм и поддержку. 
+            <br>Особую благодарность хочу выразить Маятину Александру Владимировичу за его вклад в наше образование и развитие.
+        </span>
+    </div>
 
+    <script>
+        // Пасхалка - popup окно при клике (перемещено в body для правильного центрирования)
+        (function() {
+            const easterEggTrigger = document.querySelector('[data-easter-egg]');
+            const easterEggTooltip = document.getElementById('easter-egg-tooltip');
+            const easterEggOverlay = document.getElementById('easter-egg-overlay');
+            const easterEggClose = document.getElementById('easter-egg-close');
+
+            if (!easterEggTrigger || !easterEggTooltip || !easterEggOverlay) return;
+
+            let isPopupOpen = false;
+
+            function openPopup() {
+                isPopupOpen = true;
+                easterEggOverlay.classList.add('active');
+                easterEggTooltip.classList.add('active');
+            }
+
+            function closePopup() {
+                isPopupOpen = false;
+                easterEggOverlay.classList.remove('active');
+                easterEggTooltip.classList.remove('active');
+            }
+
+            // Открытие по клику на слово "изучаю"
+            easterEggTrigger.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                if (isPopupOpen) {
+                    closePopup();
+                } else {
+                    openPopup();
+                }
+            });
+
+            // Закрытие по клику на overlay
+            easterEggOverlay.addEventListener('click', function(e) {
+                e.stopPropagation();
+                if (e.target === easterEggOverlay) {
+                    closePopup();
+                }
+            });
+
+            // Закрытие по клику на кнопку закрытия
+            if (easterEggClose) {
+                easterEggClose.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    closePopup();
+                });
+            }
+
+            // Для мобильных устройств - закрытие по touch на overlay
+            easterEggOverlay.addEventListener('touchstart', function(e) {
+                if (e.target === easterEggOverlay) {
+                    closePopup();
+                }
+            });
+
+            // Предотвращаем закрытие при клике внутри tooltip
+            easterEggTooltip.addEventListener('click', function(e) {
+                e.stopPropagation();
+            });
+        })();
+    </script>
+
+  
 </body>
 
 </html>
